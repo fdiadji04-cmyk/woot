@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WOOT, le moteur de recherche pour découvrir le Sénégal et le monde.">
+  <title>WOOT - Le Sénégal à portée de recherche</title>
+
+  <script async src="https://cse.google.com/cse.js?cx=e37bb94d3b7c5469f"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f7faf7;
+      color: #202820;
+    }
+
+    .topbar {
+      height: 6px;
+      background: linear-gradient(
+        to right,
+        #00853f 0 33.33%,
+        #fdef42 33.33% 66.66%,
+        #e31b23 66.66% 100%
+      );
+    }
+
+    header {
+      max-width: 1100px;
+      margin: auto;
+      padding: 22px 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #087b3d;
+    }
+
+    .logo {
+      width: 43px;
+      height: 43px;
+    }
+
+    .header-text {
+      color: #6d786e;
+      font-size: 13px;
+    }
+
+    main {
+      max-width: 850px;
+      margin: auto;
+      padding: 75px 22px 45px;
+      text-align: center;
+    }
+
+    .welcome {
+      color: #07813e;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 17px;
+    }
+
+    h1 {
+      font-size: clamp(35px, 7vw, 57px);
+      letter-spacing: -2px;
+      margin-bottom: 15px;
+      color: #183b25;
+    }
+
+    .subtitle {
+      color: #718071;
+      font-size: 16px;
+      margin-bottom: 38px;
+    }
+
+    .search-box {
+      background: white;
+      border: 1px solid #e0e9df;
+      border-radius: 15px;
+      padding: 18px;
+      box-shadow: 0 8px 30px rgba(20, 80, 40, 0.07);
+      text-align: left;
+    }
+
+    .gcse-search {
+      width: 100%;
+    }
+
+    .gsc-control-cse {
+      padding: 0 !important;
+      border: none !important;
+      background: transparent !important;
+    }
+
+    .gsc-input-box {
+      border-radius: 9px !important;
+      border-color: #dce6dc !important;
+      min-height: 42px !important;
+    }
+
+    .gsc-search-button-v2 {
+      background: #07813e !important;
+      border-color: #07813e !important;
+      border-radius: 8px !important;
+      padding: 11px 17px !important;
+    }
+
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 11px;
+      margin-top: 28px;
+    }
+
+    .category {
+      text-decoration: none;
+      color: #28633b;
+      background: #edf6ee;
+      border: 1px solid #dcebdd;
+      padding: 11px 17px;
+      border-radius: 25px;
+      font-size: 13px;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .category:hover {
+      background: #07813e;
+      color: white;
+    }
+
+    .explore {
+      max-width: 950px;
+      margin: 25px auto 65px;
+      padding: 0 22px;
+    }
+
+    .explore h2 {
+      font-size: 22px;
+      color: #21452b;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .card {
+      display: block;
+      text-decoration: none;
+      background: white;
+      border: 1px solid #e4ece3;
+      padding: 22px;
+      border-radius: 12px;
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #07813e;
+      box-shadow: 0 7px 20px rgba(20, 80, 40, 0.07);
+    }
+
+    .card strong {
+      display: block;
+      color: #205b32;
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .card span {
+      color: #788578;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    footer {
+      border-top: 1px solid #e6eee5;
+      padding: 25px 15px;
+      text-align: center;
+      color: #829082;
+      font-size: 13px;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        padding: 17px;
+      }
+
+      .header-text {
+        display: none;
+      }
+
+      main {
+        padding-top: 55px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .search-box {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar"></div>
+
+  <header>
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+        <rect width="50" height="50" rx="13" fill="#07813e"/>
+        <path d="M10 13 L17 37 L25 22 L33 37 L40 13"
+          fill="none" stroke="white" stroke-width="5"
+          stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="39" cy="9" r="4" fill="#fdef42"/>
+      </svg>
+      WOOT
+    </div>
+    <div class="header-text">Le Sénégal à portée de recherche.</div>
+  </header>
+
+  <main>
+    <p class="welcome">BIENVENUE SUR WOOT</p>
+
+    <h1>Que cherchez-vous aujourd'hui ?</h1>
+
+    <p class="subtitle">
+      Explorez le Sénégal et découvrez le monde.
+    </p>
+
+    <div class="search-box">
+      <div class="gcse-search"></div>
+    </div>
+
+    <nav class="categories">
+      <a class="category" href="/?q=site%3Aseneweb.com+OR+site%3Aaps.sn">Actualités</a>
+      <a class="category" href="/?q=site%3Asenegalservices.sn+OR+site%3Agouv.sn">Administration</a>
+      <a class="category" href="/?q=site%3Asenjob.com+OR+site%3Aanpej.sn">Emploi</a>
+      <a class="category" href="/?q=site%3Aapix.sn+OR+site%3Aadepme.sn">Entreprises</a>
+      <a class="category" href="/?q=site%3Awiwsport.com">Sport</a>
+    </nav>
+  </main>
+
+  <section class="explore">
+    <h2>Explorer le Sénégal</h2>
+
+    <div class="cards">
+      <a class="card" href="https://www.seneweb.com">
+        <strong>Actualités du Sénégal</strong>
+        <span>Suivez les informations et les événements du pays.</span>
+      </a>
+
+      <a class="card" href="https://www.senegalservices.sn">
+        <strong>Services publics</strong>
+        <span>Retrouvez les démarches et informations administratives.</span>
+      </a>
+
+      <a class="card" href="https://www.youtube.com">
+        <strong>Vidéos et découvertes</strong>
+        <span>Explorez les vidéos, tutoriels et contenus du web.</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> WOOT — Rechercher, découvrir, avancer.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
