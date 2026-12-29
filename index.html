@@ -1,52 +1,295 @@
-
+```html
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WOOT — Le monde à portée de recherche</title>
+<meta name="theme-color" content="#ffffff">
+<title>YOMI — Le Sénégal à portée de recherche</title>
+<meta name="description" content="YOMI, votre moteur de recherche pour explorer le Sénégal et découvrir le monde.">
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f7faf7;color:#203326}
-.topbar{height:6px;background:linear-gradient(to right,#00853f 0 33.3f3%,#fdef42 33.33% 66.66%,#e31b23 66.66%)}
-header{max-width:1100px;margin:auto;padding:22px;display:flex;align-items:center;justify-content:space-between}
-.brand{font-size:27px;font-weight:900;color:#07813e;letter-spacing:2px}
-.tagline{font-size:13px;color:#788578}
-main{max-width:850px;margin:65px auto;padding:20px;text-align:center}
-.welcome{color:#07813e;font-size:13px;font-weight:bold;letter-spacing:2px}
-h1{font-size:clamp(38px,7vw,58px);margin:18px 0;color:#183b25;letter-spacing:-2px}
-.subtitle{color:#788578;margin-bottom:35px}
-.searchbox{display:flex;background:white;padding:8px;border:1px solid #dce8dd;border-radius:14px;box-shadow:0 8px 30px #174d1710}
-.searchbox input{flex:1;min-width:0;border:0;outline:0;padding:15px;font-size:16px;background:transparent}
-.searchbox button{border:0;border-radius:9px;background:#07813e;color:white;padding:0 23px;font-size:15px;font-weight:bold;cursor:pointer}
-.categories{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:25px}
-.categories button{border:1px solid #dcebdd;background:#edf6ee;color:#28633b;padding:10px 16px;border-radius:25px;cursor:pointer}
-#results{max-width:850px;margin:0 auto 60px;padding:0 22px}
-.result{background:white;padding:19px;margin-bottom:13px;border:1px solid #e4ece3;border-radius:12px;text-align:left}
-.result a{font-size:19px;color:#087b3d;text-decoration:none;font-weight:bold}
-.result a:hover{text-decoration:underline}
-.result p{font-size:14px;line-height:1.6;color:#687568;margin:9px 0 0}
-.result small{display:block;color:#899789;margin-bottom:7px;overflow-wrap:anywhere}
-.status{text-align:center;color:#718071;padding:25px}
-footer{text-align:center;border-top:1px solid #e6eee5;padding:25px;color:#899789;font-size:13px}
-@media(max-width:600px){header{padding:17px}.tagline{display:none}main{margin:35px auto}.searchbox button{padding:0 14px}.searchbox input{font-size:14px}}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#fff;
+  color:#203326;
+}
+
+.topbar{
+  height:6px;
+  background:linear-gradient(to right,
+    #00853f 0 33.33%,
+    #fdef42 33.33% 66.66%,
+    #e31b23 66.66% 100%);
+}
+
+header{
+  max-width:1100px;
+  margin:auto;
+  padding:22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.brand{
+  font-size:29px;
+  font-weight:900;
+  color:#07813e;
+  letter-spacing:2px;
+}
+
+.tagline{
+  font-size:13px;
+  color:#788578;
+}
+
+main{
+  max-width:850px;
+  margin:65px auto;
+  padding:20px;
+  text-align:center;
+}
+
+.welcome{
+  color:#07813e;
+  font-size:13px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+h1{
+  font-size:clamp(38px,7vw,58px);
+  margin:18px 0;
+  color:#183b25;
+  letter-spacing:-2px;
+}
+
+.subtitle{
+  color:#788578;
+  margin-bottom:35px;
+}
+
+.searchbox{
+  display:flex;
+  background:white;
+  padding:8px;
+  border:1px solid #dce8dd;
+  border-radius:14px;
+  box-shadow:0 8px 30px #174d1710;
+  transition:.2s;
+}
+
+.searchbox:focus-within{
+  border-color:#07813e;
+  box-shadow:0 8px 30px #07813e18;
+}
+
+.searchbox input{
+  flex:1;
+  min-width:0;
+  border:0;
+  outline:0;
+  padding:15px;
+  font-size:16px;
+  background:transparent;
+}
+
+.searchbox button{
+  border:0;
+  border-radius:9px;
+  background:#07813e;
+  color:white;
+  padding:0 23px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.searchbox button:hover{
+  background:#056832;
+}
+
+.searchbox button:disabled{
+  opacity:.65;
+  cursor:wait;
+}
+
+.categories{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:25px;
+}
+
+.categories button{
+  border:1px solid #dcebdd;
+  background:#f5faf5;
+  color:#28633b;
+  padding:10px 16px;
+  border-radius:25px;
+  cursor:pointer;
+}
+
+.categories button:hover{
+  background:#e6f3e8;
+  border-color:#07813e;
+}
+
+#results{
+  max-width:850px;
+  margin:0 auto 60px;
+  padding:0 22px;
+}
+
+.results-heading{
+  margin:0 0 8px;
+  font-size:22px;
+  color:#203326;
+}
+
+.results-count{
+  font-size:13px;
+  color:#899789;
+  margin-bottom:22px;
+}
+
+.result{
+  display:flex;
+  gap:14px;
+  background:white;
+  padding:19px;
+  margin-bottom:13px;
+  border:1px solid #e6ece6;
+  border-radius:13px;
+  text-align:left;
+  transition:.2s;
+}
+
+.result:hover{
+  border-color:#cbdccb;
+  box-shadow:0 5px 18px #174d170c;
+  transform:translateY(-1px);
+}
+
+.favicon{
+  width:38px;
+  height:38px;
+  flex-shrink:0;
+  border:1px solid #edf1ed;
+  border-radius:10px;
+  padding:5px;
+  object-fit:contain;
+  background:#fff;
+}
+
+.result-content{
+  flex:1;
+  min-width:0;
+}
+
+.result-domain{
+  display:block;
+  color:#879287;
+  font-size:12px;
+  margin-bottom:7px;
+  overflow-wrap:anywhere;
+}
+
+.result a{
+  display:inline-block;
+  font-size:19px;
+  line-height:1.35;
+  color:#087b3d;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.result a:hover{
+  text-decoration:underline;
+}
+
+.result p{
+  font-size:14px;
+  line-height:1.65;
+  color:#687568;
+  margin:8px 0 0;
+}
+
+.result-number{
+  color:#a0aaa0;
+  font-size:12px;
+  flex-shrink:0;
+  padding-top:3px;
+}
+
+.status{
+  text-align:center;
+  color:#718071;
+  padding:35px 15px;
+  line-height:1.6;
+}
+
+.status-symbol{
+  display:block;
+  font-size:28px;
+  margin-bottom:10px;
+}
+
+footer{
+  text-align:center;
+  border-top:1px solid #e6eee5;
+  padding:25px;
+  color:#899789;
+  font-size:13px;
+}
+
+@media(max-width:600px){
+  header{padding:17px}
+  .tagline{display:none}
+  main{margin:35px auto}
+  .searchbox button{padding:0 14px}
+  .searchbox input{font-size:14px}
+  .result{padding:15px;gap:11px}
+  .favicon{width:34px;height:34px}
+  .result a{font-size:17px}
+}
 </style>
 </head>
+
 <body>
+
 <div class="topbar"></div>
+
 <header>
-  <div class="brand">✳ WOOT</div>
+  <div class="brand">✳ YOMI</div>
   <div class="tagline">Le Sénégal à portée de recherche.</div>
 </header>
 
 <main>
-  <div class="welcome">BIENVENUE SUR WOOT</div>
+  <div class="welcome">BIENVENUE SUR YOMI</div>
+
   <h1>Que cherchez-vous ?</h1>
-  <p class="subtitle">Explorez le Sénégal et découvrez le monde.</p>
+
+  <p class="subtitle">
+    Explorez le Sénégal et découvrez le monde.
+  </p>
 
   <form class="searchbox" id="searchForm">
-    <input id="searchInput" type="search" placeholder="Rechercher sur WOOT..." required>
-    <button type="submit">Rechercher</button>
+    <input
+      id="searchInput"
+      type="search"
+      placeholder="Rechercher sur YOMI..."
+      autocomplete="off"
+      required
+    >
+    <button id="searchButton" type="submit">
+      Rechercher
+    </button>
   </form>
 
   <div class="categories">
@@ -59,7 +302,9 @@ footer{text-align:center;border-top:1px solid #e6eee5;padding:25px;color:#899789
 
 <section id="results" aria-live="polite"></section>
 
-<footer>© <span id="year"></span> WOOT — Rechercher, découvrir, avancer.</footer>
+<footer>
+  © <span id="year"></span> YOMI — Rechercher, découvrir, avancer.
+</footer>
 
 <script>
 const API_URL = "https://woot-api.motivationy8y.workers.dev/search";
@@ -67,8 +312,10 @@ const API_URL = "https://woot-api.motivationy8y.workers.dev/search";
 const form = document.getElementById("searchForm");
 const input = document.getElementById("searchInput");
 const resultsBox = document.getElementById("results");
+const searchButton = document.getElementById("searchButton");
 
-document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("year").textContent =
+  new Date().getFullYear();
 
 form.addEventListener("submit", event => {
   event.preventDefault();
@@ -87,8 +334,17 @@ async function search(query) {
 
   if (query.length < 2) return;
 
-  resultsBox.innerHTML = '<div class="status">WOOT recherche sur le web...</div>';
-  document.querySelector("main").scrollIntoView({behavior:"smooth"});
+  searchButton.disabled = true;
+  searchButton.textContent = "Recherche...";
+
+  resultsBox.innerHTML = `
+    <div class="status">
+      <span class="status-symbol">✳</span>
+      YOMI recherche sur le web...
+    </div>
+  `;
+
+  resultsBox.scrollIntoView({behavior:"smooth"});
 
   try {
     const response = await fetch(
@@ -98,21 +354,69 @@ async function search(query) {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || "Erreur de recherche");
+      throw new Error("Erreur de recherche");
     }
 
     resultsBox.innerHTML = "";
 
-    if (!data.results || data.results.length === 0) {
-      resultsBox.innerHTML = '<div class="status">Aucun résultat trouvé. Essaie une autre recherche.</div>';
+    const validResults = (data.results || []).filter(item => {
+      if (!item.url) return false;
+
+      try {
+        const url = new URL(item.url);
+        return url.protocol === "https:" || url.protocol === "http:";
+      } catch {
+        return false;
+      }
+    });
+
+    if (validResults.length === 0) {
+      resultsBox.innerHTML = `
+        <div class="status">
+          <span class="status-symbol">⌕</span>
+          Aucun résultat trouvé.<br>
+          Essaie une autre recherche.
+        </div>
+      `;
       return;
     }
 
-    data.results.forEach(item => {
-      if (!item.url) return;
+    const heading = document.createElement("h2");
+    heading.className = "results-heading";
+    heading.textContent = "Résultats de recherche";
+
+    const count = document.createElement("div");
+    count.className = "results-count";
+    count.textContent =
+      validResults.length + " résultats pour « " + query + " »";
+
+    resultsBox.append(heading, count);
+
+    validResults.forEach((item, index) => {
+      const url = new URL(item.url);
+      const domain = url.hostname.replace(/^www\./, "");
 
       const card = document.createElement("article");
       card.className = "result";
+
+      const favicon = document.createElement("img");
+      favicon.className = "favicon";
+      favicon.alt = "";
+      favicon.loading = "lazy";
+      favicon.src =
+        "https://www.google.com/s2/favicons?domain=" +
+        encodeURIComponent(domain) + "&sz=64";
+
+      favicon.onerror = () => {
+        favicon.style.display = "none";
+      };
+
+      const content = document.createElement("div");
+      content.className = "result-content";
+
+      const address = document.createElement("small");
+      address.className = "result-domain";
+      address.textContent = domain;
 
       const link = document.createElement("a");
       link.href = item.url;
@@ -120,24 +424,34 @@ async function search(query) {
       link.rel = "noopener noreferrer";
       link.textContent = item.title || "Résultat sans titre";
 
-      const address = document.createElement("small");
-      address.textContent = item.url;
-
       const description = document.createElement("p");
-      description.textContent = item.description || "Aucune description disponible.";
+      description.textContent =
+        item.description || "Aucune description disponible.";
 
-      card.append(address, link, description);
+      const number = document.createElement("span");
+      number.className = "result-number";
+      number.textContent = String(index + 1).padStart(2, "0");
+
+      content.append(address, link, description);
+      card.append(favicon, content, number);
       resultsBox.appendChild(card);
     });
 
-    if (!resultsBox.children.length) {
-      resultsBox.innerHTML = '<div class="status">Aucun résultat exploitable.</div>';
-    }
-
   } catch (error) {
-    resultsBox.innerHTML = '<div class="status">Impossible de faire la recherche. Vérifie la connexion et réessaie.</div>';
+    resultsBox.innerHTML = `
+      <div class="status">
+        <span class="status-symbol">!</span>
+        Impossible de faire la recherche.<br>
+        Vérifie ta connexion et réessaie.
+      </div>
+    `;
+  } finally {
+    searchButton.disabled = false;
+    searchButton.textContent = "Rechercher";
   }
 }
 </script>
+
 </body>
 </html>
+```
