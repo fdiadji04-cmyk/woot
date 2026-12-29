@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -9,254 +9,286 @@
 <meta name="description" content="YOMI, votre moteur de recherche pour explorer le Sénégal et découvrir le monde.">
 
 <style>
-*{box-sizing:border-box}
-
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#fff;
-  color:#203326;
+* {
+  box-sizing: border-box;
 }
 
-.topbar{
-  height:6px;
-  background:linear-gradient(to right,
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fff;
+  color: #203326;
+}
+
+.topbar {
+  height: 6px;
+  background: linear-gradient(to right,
     #00853f 0 33.33%,
     #fdef42 33.33% 66.66%,
     #e31b23 66.66% 100%);
 }
 
-header{
-  max-width:1100px;
-  margin:auto;
-  padding:22px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
+header {
+  max-width: 1100px;
+  margin: auto;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
-.brand{
-  font-size:29px;
-  font-weight:900;
-  color:#07813e;
-  letter-spacing:2px;
+.brand {
+  font-size: 29px;
+  font-weight: 900;
+  color: #07813e;
+  letter-spacing: 2px;
 }
 
-.tagline{
-  font-size:13px;
-  color:#788578;
+.tagline {
+  font-size: 13px;
+  color: #788578;
 }
 
-main{
-  max-width:850px;
-  margin:65px auto;
-  padding:20px;
-  text-align:center;
+main {
+  max-width: 850px;
+  margin: 65px auto;
+  padding: 20px;
+  text-align: center;
 }
 
-.welcome{
-  color:#07813e;
-  font-size:13px;
-  font-weight:bold;
-  letter-spacing:2px;
+.welcome {
+  color: #07813e;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
 }
 
-h1{
-  font-size:clamp(38px,7vw,58px);
-  margin:18px 0;
-  color:#183b25;
-  letter-spacing:-2px;
+h1 {
+  font-size: clamp(38px, 7vw, 58px);
+  margin: 18px 0;
+  color: #183b25;
+  letter-spacing: -2px;
 }
 
-.subtitle{
-  color:#788578;
-  margin-bottom:35px;
+.subtitle {
+  color: #788578;
+  margin-bottom: 35px;
 }
 
-.searchbox{
-  display:flex;
-  background:white;
-  padding:8px;
-  border:1px solid #dce8dd;
-  border-radius:14px;
-  box-shadow:0 8px 30px #174d1710;
-  transition:.2s;
+.searchbox {
+  display: flex;
+  background: white;
+  padding: 8px;
+  border: 1px solid #dce8dd;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px #174d1710;
+  transition: .2s;
 }
 
-.searchbox:focus-within{
-  border-color:#07813e;
-  box-shadow:0 8px 30px #07813e18;
+.searchbox:focus-within {
+  border-color: #07813e;
+  box-shadow: 0 8px 30px #07813e18;
 }
 
-.searchbox input{
-  flex:1;
-  min-width:0;
-  border:0;
-  outline:0;
-  padding:15px;
-  font-size:16px;
-  background:transparent;
+.searchbox input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  padding: 15px;
+  font-size: 16px;
+  background: transparent;
 }
 
-.searchbox button{
-  border:0;
-  border-radius:9px;
-  background:#07813e;
-  color:white;
-  padding:0 23px;
-  font-size:15px;
-  font-weight:bold;
-  cursor:pointer;
+.searchbox button {
+  border: 0;
+  border-radius: 9px;
+  background: #07813e;
+  color: white;
+  padding: 0 23px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
 }
 
-.searchbox button:hover{
-  background:#056832;
+.searchbox button:hover {
+  background: #056832;
 }
 
-.searchbox button:disabled{
-  opacity:.65;
-  cursor:wait;
+.searchbox button:disabled {
+  opacity: .65;
+  cursor: wait;
 }
 
-.categories{
-  display:flex;
-  gap:10px;
-  justify-content:center;
-  flex-wrap:wrap;
-  margin-top:25px;
+.categories {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 25px;
 }
 
-.categories button{
-  border:1px solid #dcebdd;
-  background:#f5faf5;
-  color:#28633b;
-  padding:10px 16px;
-  border-radius:25px;
-  cursor:pointer;
+.categories button {
+  border: 1px solid #dcebdd;
+  background: #f5faf5;
+  color: #28633b;
+  padding: 10px 16px;
+  border-radius: 25px;
+  cursor: pointer;
 }
 
-.categories button:hover{
-  background:#e6f3e8;
-  border-color:#07813e;
+.categories button:hover {
+  background: #e6f3e8;
+  border-color: #07813e;
 }
 
-#results{
-  max-width:850px;
-  margin:0 auto 60px;
-  padding:0 22px;
+#results {
+  max-width: 850px;
+  margin: 0 auto 60px;
+  padding: 0 22px;
 }
 
-.results-heading{
-  margin:0 0 8px;
-  font-size:22px;
-  color:#203326;
+.results-heading {
+  margin: 0 0 8px;
+  font-size: 22px;
+  color: #203326;
 }
 
-.results-count{
-  font-size:13px;
-  color:#899789;
-  margin-bottom:22px;
+.results-count {
+  font-size: 13px;
+  color: #899789;
+  margin-bottom: 22px;
 }
 
-.result{
-  display:flex;
-  gap:14px;
-  background:white;
-  padding:19px;
-  margin-bottom:13px;
-  border:1px solid #e6ece6;
-  border-radius:13px;
-  text-align:left;
-  transition:.2s;
+.result {
+  display: flex;
+  gap: 14px;
+  background: white;
+  padding: 19px;
+  margin-bottom: 13px;
+  border: 1px solid #e6ece6;
+  border-radius: 13px;
+  text-align: left;
+  transition: .2s;
 }
 
-.result:hover{
-  border-color:#cbdccb;
-  box-shadow:0 5px 18px #174d170c;
-  transform:translateY(-1px);
+.result:hover {
+  border-color: #cbdccb;
+  box-shadow: 0 5px 18px #174d170c;
+  transform: translateY(-1px);
 }
 
-.favicon{
-  width:38px;
-  height:38px;
-  flex-shrink:0;
-  border:1px solid #edf1ed;
-  border-radius:10px;
-  padding:5px;
-  object-fit:contain;
-  background:#fff;
+.favicon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border: 1px solid #edf1ed;
+  border-radius: 10px;
+  padding: 5px;
+  object-fit: contain;
+  background: #fff;
 }
 
-.result-content{
-  flex:1;
-  min-width:0;
+.result-content {
+  flex: 1;
+  min-width: 0;
 }
 
-.result-domain{
-  display:block;
-  color:#879287;
-  font-size:12px;
-  margin-bottom:7px;
-  overflow-wrap:anywhere;
+.result-domain {
+  display: block;
+  color: #879287;
+  font-size: 12px;
+  margin-bottom: 7px;
+  overflow-wrap: anywhere;
 }
 
-.result a{
-  display:inline-block;
-  font-size:19px;
-  line-height:1.35;
-  color:#087b3d;
-  text-decoration:none;
-  font-weight:bold;
+.result a {
+  display: inline-block;
+  font-size: 19px;
+  line-height: 1.35;
+  color: #087b3d;
+  text-decoration: none;
+  font-weight: bold;
 }
 
-.result a:hover{
-  text-decoration:underline;
+.result a:hover {
+  text-decoration: underline;
 }
 
-.result p{
-  font-size:14px;
-  line-height:1.65;
-  color:#687568;
-  margin:8px 0 0;
+.result p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #687568;
+  margin: 8px 0 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
-.result-number{
-  color:#a0aaa0;
-  font-size:12px;
-  flex-shrink:0;
-  padding-top:3px;
+.result-number {
+  color: #a0aaa0;
+  font-size: 12px;
+  flex-shrink: 0;
+  padding-top: 3px;
 }
 
-.status{
-  text-align:center;
-  color:#718071;
-  padding:35px 15px;
-  line-height:1.6;
+.status {
+  text-align: center;
+  color: #718071;
+  padding: 35px 15px;
+  line-height: 1.6;
 }
 
-.status-symbol{
-  display:block;
-  font-size:28px;
-  margin-bottom:10px;
+.status-symbol {
+  display: block;
+  font-size: 28px;
+  margin-bottom: 10px;
 }
 
-footer{
-  text-align:center;
-  border-top:1px solid #e6eee5;
-  padding:25px;
-  color:#899789;
-  font-size:13px;
+footer {
+  text-align: center;
+  border-top: 1px solid #e6eee5;
+  padding: 25px;
+  color: #899789;
+  font-size: 13px;
 }
 
-@media(max-width:600px){
-  header{padding:17px}
-  .tagline{display:none}
-  main{margin:35px auto}
-  .searchbox button{padding:0 14px}
-  .searchbox input{font-size:14px}
-  .result{padding:15px;gap:11px}
-  .favicon{width:34px;height:34px}
-  .result a{font-size:17px}
+@media (max-width: 600px) {
+  header {
+    padding: 17px;
+  }
+
+  .tagline {
+    display: none;
+  }
+
+  main {
+    margin: 35px auto;
+  }
+
+  .searchbox button {
+    padding: 0 14px;
+  }
+
+  .searchbox input {
+    font-size: 14px;
+  }
+
+  .result {
+    padding: 15px;
+    gap: 11px;
+  }
+
+  .favicon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .result a {
+    font-size: 17px;
+  }
 }
 </style>
 </head>
@@ -287,6 +319,7 @@ footer{
       autocomplete="off"
       required
     >
+
     <button id="searchButton" type="submit">
       Rechercher
     </button>
@@ -307,7 +340,8 @@ footer{
 </footer>
 
 <script>
-const API_URL = "https://woot-api.motivationy8y.workers.dev/search";
+const API_URL =
+  "https://woot-api.motivationy8y.workers.dev/search";
 
 const form = document.getElementById("searchForm");
 const input = document.getElementById("searchInput");
@@ -329,6 +363,36 @@ document.querySelectorAll("[data-query]").forEach(button => {
   });
 });
 
+// Nettoyage des descriptions reçues du moteur
+function cleanDescription(text) {
+  let cleaned = String(text || "");
+
+  // Retirer les images Markdown
+  cleaned = cleaned.replace(/!\[[^\]]*\]\([^)]*\)/g, "");
+
+  // Garder le texte des liens Markdown
+  cleaned = cleaned.replace(
+    /\[([^\]]+)\]\([^)]*\)/g,
+    "$1"
+  );
+
+  // Retirer les adresses web
+  cleaned = cleaned.replace(/https?:\/\/\S+/g, "");
+
+  // Retirer les balises HTML
+  cleaned = cleaned.replace(/<[^>]*>/g, "");
+
+  // Retirer les symboles Markdown
+  cleaned = cleaned.replace(/#{1,6}\s*/g, "");
+  cleaned = cleaned.replace(/\*\*/g, "");
+  cleaned = cleaned.replace(/\\+/g, "");
+
+  // Nettoyer les espaces
+  cleaned = cleaned.replace(/\s+/g, " ").trim();
+
+  return cleaned;
+}
+
 async function search(query) {
   query = query.trim();
 
@@ -344,7 +408,7 @@ async function search(query) {
     </div>
   `;
 
-  resultsBox.scrollIntoView({behavior:"smooth"});
+  resultsBox.scrollIntoView({ behavior: "smooth" });
 
   try {
     const response = await fetch(
@@ -364,7 +428,11 @@ async function search(query) {
 
       try {
         const url = new URL(item.url);
-        return url.protocol === "https:" || url.protocol === "http:";
+
+        return (
+          url.protocol === "https:" ||
+          url.protocol === "http:"
+        );
       } catch {
         return false;
       }
@@ -388,7 +456,8 @@ async function search(query) {
     const count = document.createElement("div");
     count.className = "results-count";
     count.textContent =
-      validResults.length + " résultats pour « " + query + " »";
+      validResults.length +
+      " résultats pour « " + query + " »";
 
     resultsBox.append(heading, count);
 
@@ -422,18 +491,22 @@ async function search(query) {
       link.href = item.url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      link.textContent = item.title || "Résultat sans titre";
+      link.textContent =
+        item.title || "Résultat sans titre";
 
       const description = document.createElement("p");
       description.textContent =
-        item.description || "Aucune description disponible.";
+        cleanDescription(item.description) ||
+        "Consultez ce site pour en savoir plus.";
 
       const number = document.createElement("span");
       number.className = "result-number";
-      number.textContent = String(index + 1).padStart(2, "0");
+      number.textContent =
+        String(index + 1).padStart(2, "0");
 
       content.append(address, link, description);
       card.append(favicon, content, number);
+
       resultsBox.appendChild(card);
     });
 
@@ -445,6 +518,7 @@ async function search(query) {
         Vérifie ta connexion et réessaie.
       </div>
     `;
+
   } finally {
     searchButton.disabled = false;
     searchButton.textContent = "Rechercher";
@@ -454,4 +528,3 @@ async function search(query) {
 
 </body>
 </html>
-```
